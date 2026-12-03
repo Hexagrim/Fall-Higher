@@ -14,11 +14,11 @@ public class PlayerBounce : MonoBehaviour
     void Update()
     {
         isGrounded = PlayerMov.IsGrounded();
-        if(PlayerMov.rb.linearVelocityY < 0 && PlayerMov.jumped && PlayerMov.CanBounce())
+        if(PlayerMov.rb.linearVelocityY < -1f && PlayerMov.jumped && PlayerMov.CanBounce())
         {
             PlayerMov.jumped = false;
 
-            bounceSpeed = PlayerMov.rb.linearVelocityY / 39 * -30;
+            bounceSpeed = Mathf.Pow((PlayerMov.rb.linearVelocityY / -40), 1/1.1f) * 32;
             bounceReady = true;
 
         }
@@ -32,7 +32,11 @@ public class PlayerBounce : MonoBehaviour
 
     void Bounce(float bs)
     {
-        PlayerMov.Jump(bs);
+        if (bs <= 5f) return;
+        PlayerMov.Jump(bs , true);
         bounceReady = false;
+
+        //FindAnyObjectByType<CamShake>().Shake(20f);
     }
 }
+    

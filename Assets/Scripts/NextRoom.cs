@@ -12,6 +12,7 @@ public class NextRoom : MonoBehaviour
 
     private AsyncOperation preloadedScene;
     Scene oldScene;
+    public string unlockLevelName;
     private void Start()
     {
 
@@ -31,6 +32,11 @@ public class NextRoom : MonoBehaviour
 
     IEnumerator NextScene()
     {
+        if(unlockLevelName != null)
+        {
+            PlayerPrefs.SetString(unlockLevelName, "T");
+        }
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.swoosh);
         anim.SetTrigger("fade");
         yield return new WaitForSeconds(0.52f);
         SceneManager.LoadSceneAsync(nextLevel);

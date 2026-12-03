@@ -5,7 +5,6 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     //changing the way i write code for this game jam to use the "right way" of coding and stuff
-
     [SerializeField] private float speed;
     [SerializeField] private float jumpSpeed;
     [SerializeField] private LayerMask groundLayers;
@@ -19,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Animator Anim;
 
     public Rigidbody2D.SlideMovement slideMovement = new Rigidbody2D.SlideMovement();
-    Rigidbody2D.SlideResults slideResults;
+    public Rigidbody2D.SlideResults slideResults;
     public Rigidbody2D rb;
     private float moveDir;
     float lastMoveDir = 1f;
@@ -34,6 +33,10 @@ public class PlayerMovement : MonoBehaviour
     public bool killed;
 
     public GameObject deathParticle;
+
+    public Vector2 platformMovement;
+
+    bool wasGrounded;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -66,19 +69,22 @@ public class PlayerMovement : MonoBehaviour
     {
         moveDir = Input.GetAxisRaw("Horizontal");
 
-
-        if(moveDir != 0)
-        {
+        if (moveDir != 0)
             lastMoveDir = moveDir;
+
+        Vector2 movement = new Vector2(moveDir * speed * ((Mathf.Abs(rb.linearVelocityY) <= 0.5f)? 1.2f : 1), rb.linearVelocityY);
+
+        slideResults = rb.Slide(movement, Time.fixedDeltaTime, slideMovement);
+
+        if (platformMovement != Vector2.zero)
+        {
+            rb.MovePosition(rb.position + platformMovement);
+            platformMovement = Vector2.zero;
         }
 
-        Vector2 movement = new Vector2(moveDir * speed, rb.linearVelocityY);
-        slideResults = rb.Slide(movement,Time.deltaTime,slideMovement);
-        //turns out sliding the player stops it from slope jittering so im using that for now
         rb.linearDamping = IsGrounded() ? 5f : 0f;
 
         playerSprite.transform.localScale = new Vector2(lastMoveDir, playerSprite.transform.localScale.y);
-
     }
     //bool for checking if the player is grounded by a overlap circle:
 
@@ -103,6 +109,14 @@ public class PlayerMovement : MonoBehaviour
         Anim.SetBool("isFalling", !IsGrounded());
 
         //
+
+
+        if (IsGrounded() && !wasGrounded)
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.land);
+        }
+
+        wasGrounded = IsGrounded();
 
         if (IsGrounded())
         {
@@ -157,13 +171,16 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocityY = Mathf.Clamp(rb.linearVelocityY, -40, float.MaxValue);
 
     }
-    public void Jump(float js)
+    public void Jump(float js , bool bounced = false)
     {
 
         rb.linearVelocityY = js;
         Anim.SetTrigger("takeOff");
         jumpBufferCounter = 0f;
         coyoteCounter = 0f;
+        if (bounced) AudioManager.Instance.PlaySFX(AudioManager.Instance.bounce);
+        else AudioManager.Instance.PlaySFX(AudioManager.Instance.jump);
+
     }
     void SpriteGroundAlignment()
     {

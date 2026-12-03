@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -37,10 +36,12 @@ public class Enemy : MonoBehaviour
         {
             player.killed = true;
             player.Kill();
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.thump);
             yield return new WaitForSeconds(0.5f);
 
             T_anim.SetTrigger("fade");
 
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.swoosh);
             yield return new WaitForSeconds(0.51f);
 
             SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().name);
