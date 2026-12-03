@@ -69,7 +69,7 @@ BuildProfilePlayerSettings:
   accelerometerFrequency: 60
   companyName: Hexagrim
   productName: Fall Higher
-  defaultCursor: {fileID: 2800000, guid: 9c4d30238dd444842b062777c8b982b0, type: 3}
+  defaultCursor: {fileID: 2800000, guid: e09a40cb7f43cbb40aaaceeced602587, type: 3}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
   m_ShowUnitySplashScreen: 1
@@ -213,8 +213,9 @@ BuildProfilePlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 1.0
-  preloadedAssets: []
+  bundleVersion: 1.1
+  preloadedAssets:
+  - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   xboxOneDisableKinectGpuReservation: 1
