@@ -10,15 +10,15 @@
 - R - Reset Scene
 - ESC - Leave to Menu
 
-### AREAS
+### Areas
 - Turquoise Cave
 - Amethyst Hills
 - Ember Valley
 
-### ART
-ALL the art and assets are hand-placed, hand-drawn, and all deliberate. Nothing was an output of any generative AI.
+### Art
+All the art and assets are hand-placed, hand-drawn, and all deliberate. Nothing was an output of any generative AI.
 
-### ABOUT
+### About
 The game was made with UNITY-6.7 and art was through Photoshop 2025. We used NO generative AI except for the Google search output for research. We made the game in about 20-ish hours of work.
 
 ## Have fun and please leave an unbiased proper rating :>
