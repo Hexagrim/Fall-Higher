@@ -4,11 +4,11 @@
 **Finding a black gloom, you get the power to bounce back and now tell tales of when you went around traversing the world.**
 
 ### CONTROLS
-W - Forward
-A - Left
-D - Right
-R - Reset Scene
-ESC - Leave to Menu
+- W - Forward
+- A - Left
+- D - Right
+- R - Reset Scene
+- ESC - Leave to Menu
 
 ### AREAS
 - Turquoise Cave
