@@ -1,7 +1,7 @@
-# Fall Higher PROJECT BOUNCEBACK
-## Fall Higher is a 2D platformer about bouncing back from falls to reach higher areas.
+# Fall Higher
+> Fall Higher is a 2D platformer about bouncing back from falls to reach higher areas.
 
-### Finding a black gloom, you get the power to bounce back and now tell tales of when you went around traversing the world.
+**Finding a black gloom, you get the power to bounce back and now tell tales of when you went around traversing the world.**
 
 ### CONTROLS
 W - Forward
